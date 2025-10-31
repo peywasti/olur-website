@@ -1,16 +1,16 @@
 ---
-
+import BaseLayout from "@layouts/BaseLayout.astro";
+import "./styles/style.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="فروش دامنه">
+  <div class="container">
+    <h1><strong id="domain-name"></strong></h1>
+    <p>این دامنه به فروش می‌رسد.</p>
+    <p>لطفاً با ما تماس بگیرید:</p>
+    <div class="contact">
+      <p><a href="https://wa.me/989142553221">واتساپ Whatsapp</a></p>
+    </div>
+  </div>
+  <script src="/script.js" is:inline></script>
+</BaseLayout>
