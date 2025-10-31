@@ -1,0 +1,47 @@
+body {
+  font-family: 'Vazirmatn', Arial, sans-serif;
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: #333;
+  direction: rtl;
+  background-image: url("/bg.avif");
+  background-position: bottom left;
+}
+
+.container {
+  background: #fff;
+  padding: 20px;
+  margin-inline: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 400px;
+  width: min(100%, 500px);
+}
+
+h1 {
+  color: #007bff;
+  font-weight: 900;
+}
+
+.contact {
+  margin-top: 1.5em;
+}
+
+.contact a {
+  color: #007bff;
+  border: 1px #007bff solid;
+  border-radius: 5px;
+  text-decoration: none;
+  padding: 5px 15px;
+}
+
+.contact a:hover {
+  background-color: #007bff;
+  color: white;
+}
