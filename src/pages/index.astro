@@ -1,6 +1,16 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import "./styles/style.css";
+
+// Encoded at build time (XOR + hex) so the raw HTML contains no harvestable
+// email string; the inline script below reconstructs it in the browser.
+const email = "abbaszadeh.h@gmail.com";
+const key = "olur-website";
+const encoded = Array.from(email, (ch, i) =>
+  (ch.charCodeAt(0) ^ key.charCodeAt(i % key.length))
+    .toString(16)
+    .padStart(2, "0"),
+).join("");
 ---
 
 <BaseLayout title="فروش دامنه">
@@ -12,9 +22,28 @@ import "./styles/style.css";
     <p>لطفاً با ما تماس بگیرید:</p>
     <div class="contact">
       <p>
-        <a href="https://wa.me/989142553221">واتساپ Whatsapp</a>
+        <a id="email" href="#" data-encoded={encoded}>
+          ایمیل Email
+        </a>
       </p>
     </div>
   </div>
+  <script is:inline>
+    (() => {
+      const link = document.getElementById("email");
+      if (!link) return;
+      const key = "olur-website";
+      const email = link.dataset.encoded
+        .match(/.{2}/g)
+        .map((byte, i) =>
+          String.fromCharCode(
+            parseInt(byte, 16) ^ key.charCodeAt(i % key.length),
+          ),
+        )
+        .join("");
+      link.textContent = email;
+      link.href = "mailto:" + email;
+    })();
+  </script>
   <script src="/script.js" is:inline></script>
 </BaseLayout>
