@@ -16,9 +16,14 @@
     "astro": "^7.5"
   },
   "devDependencies": {
-    "oxfmt": "^0.57.0",
-    "oxlint": "^1.72.0",
-    "prettier": "^3.9.4",
-    "prettier-plugin-astro": "^0.14.1"
+    "oxfmt": "0.79.0",
+    "oxlint": "1.94.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2"
+  },
+  "overrides": {
+    "prettier-plugin-astro": {
+      "@astrojs/compiler-rs": "0.5.2"
+    }
   }
 }
