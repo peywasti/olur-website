@@ -1,11 +1,11 @@
 @font-face {
-	font-family: Arad;
-	src: url('fonts/AradVF.woff2') format('woff2');
-	font-display: swap;
+  font-family: Arad;
+  src: url("fonts/AradVF.woff2") format("woff2");
+  font-display: swap;
 }
 
 body {
-  font-family: 'Arad', Arial, sans-serif;
+  font-family: "Arad", Arial, sans-serif;
   background-color: #f7f7f7;
   margin: 0;
   padding: 0;
